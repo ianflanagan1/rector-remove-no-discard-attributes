@@ -83,6 +83,10 @@ final class RemoveNoDiscardAttributesRector extends AbstractRector implements Do
             return null;
         }
 
+        if ($groups === []) {
+            EmptiedAttributes::dropFromOriginal($node, $this->getFile()->getOldTokens());
+        }
+
         $node->attrGroups = $groups;
 
         return $node;

@@ -17,7 +17,7 @@ return RectorConfig::configure()
     ->withRules([RemoveNoDiscardAttributesRector::class]);
 ```
 
-Requires PHP 8.3+ and Rector 2.8+.
+Requires PHP 8.3+ and Rector 2.9+.
 
 ## What it changes
 
@@ -33,6 +33,7 @@ It removes `#[\NoDiscard]` from every function, method, closure and arrow functi
 **Enable this rule only where that one runs.** Without it, removing the attribute removes the only protection the function has.
 
 - A message goes with its attribute: `#[\NoDiscard('it may have failed')]` is removed whole. Say in the function's comment what a caller needs to know.
+- The rest of the function stays as it was written, its blank lines and the layout of its signature included.
 - Other attributes stay, those in the same `#[…]` among them.
 - An attribute named `NoDiscard` in another namespace isn't PHP's and stays. In a namespaced file that includes `#[NoDiscard]` with no `use NoDiscard;`.
 - `use NoDiscard;` stays; a formatter's unused-import fixer, such as Pint's, removes it.

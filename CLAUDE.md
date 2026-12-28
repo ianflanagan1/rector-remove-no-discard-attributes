@@ -4,6 +4,8 @@ A Rector rule, published as a Composer package, that removes PHP's `#[\NoDiscard
 
 It is safe only beside phpstan-no-dropped-return-values, which reports each dropped value without the attribute, so whatever enables this rule must run that one too.
 
+php-parser's printer can't empty a list, so a function that loses its last attribute would be printed anew, without its blank lines. `EmptiedAttributes` gets round that by blanking the attribute's tokens in the file's original tokens. The fixtures named `the_layout_of_…_stays` hold it to that; drop the class once Rector's `BetterStandardPrinter::resolveEmptiedNodeListEndPos()` handles `attrGroups`.
+
 ## Checks
 
 The project uses its own tools, not the PHP preset, because it supports PHP 8.3 to 8.5 (the CI matrix) and its fixtures in `tests/Fixture/` break rules on purpose.

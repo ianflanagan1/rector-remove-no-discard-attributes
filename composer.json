@@ -11,7 +11,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "rector/rector": "^2.8"
+        "rector/rector": "^2.9"
     },
     "require-dev": {
         "infection/infection": "^0.35",

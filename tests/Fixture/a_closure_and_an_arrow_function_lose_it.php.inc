@@ -16,6 +16,6 @@ namespace IanFlanagan\RectorRules\RemoveNoDiscardAttributes\Tests\Fixture\AClosu
 $twice = function (int $n): int {
     return $n * 2;
 };
-$thrice = static fn(int $n): int => $n * 3;
+$thrice = static fn (int $n): int => $n * 3;
 
 ?>
